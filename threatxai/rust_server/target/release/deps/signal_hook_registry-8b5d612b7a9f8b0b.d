@@ -1,0 +1,9 @@
+/Users/dharaneeshkuruba/Desktop/ThreatXAI/threatxai/rust_server/target/release/deps/signal_hook_registry-8b5d612b7a9f8b0b.d: /Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.8/src/lib.rs /Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.8/src/half_lock.rs /Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.8/src/vec_map.rs
+
+/Users/dharaneeshkuruba/Desktop/ThreatXAI/threatxai/rust_server/target/release/deps/libsignal_hook_registry-8b5d612b7a9f8b0b.rlib: /Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.8/src/lib.rs /Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.8/src/half_lock.rs /Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.8/src/vec_map.rs
+
+/Users/dharaneeshkuruba/Desktop/ThreatXAI/threatxai/rust_server/target/release/deps/libsignal_hook_registry-8b5d612b7a9f8b0b.rmeta: /Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.8/src/lib.rs /Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.8/src/half_lock.rs /Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.8/src/vec_map.rs
+
+/Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.8/src/lib.rs:
+/Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.8/src/half_lock.rs:
+/Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.8/src/vec_map.rs:

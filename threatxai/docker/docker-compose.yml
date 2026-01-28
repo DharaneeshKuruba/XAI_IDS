@@ -1,0 +1,8 @@
+version: '3.8'
+services:
+  explain:
+    build: .
+    image: threatxai_explain
+  rust_server:
+    build: .
+    image: threatxai_rust

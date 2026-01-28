@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThreatXAI - IDS with SHAP Explanations</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.1em; opacity: 0.9; }
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #764ba2;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            display: none;
+        }
+        .result.show {
+            display: block;
+        }
+        .prediction-box {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+        }
+        .prediction-label {
+            font-weight: 600;
+            color: #333;
+        }
+        .prediction-value {
+            font-size: 1.2em;
+            color: #667eea;
+            margin: 5px 0;
+        }
+        .probability-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .probability-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+        .shap-feature {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background: white;
+            border-radius: 6px;
+            margin: 5px 0;
+            border-left: 3px solid #f0ad4e;
+        }
+        .shap-feature.positive {
+            border-left-color: #28a745;
+        }
+        .shap-feature.negative {
+            border-left-color: #dc3545;
+        }
+        .feature-name {
+            font-weight: 600;
+            color: #333;
+        }
+        .shap-value {
+            color: #666;
+            font-weight: 500;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            color: #667eea;
+            font-weight: 600;
+        }
+        .loading.show {
+            display: block;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            display: none;
+        }
+        .error.show {
+            display: block;
+        }
+        @media (max-width: 768px) {
+            .content { grid-template-columns: 1fr; }
+        }
+        .status-banner {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+            background: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 ThreatXAI</h1>
+            <p>Intrusion Detection with SHAP Explanations</p>
+        </header>
+
+        <div class="status-banner">
+            <span class="status-indicator"></span>
+            <strong>Live System:</strong> Rust Server (8080) · SHAP Service (8700) · Frontend (3000)
+        </div>
+
+        <div class="content">
+            <!-- Prediction Form -->
+            <div class="card">
+                <h2>📊 Make Prediction</h2>
+                <div class="form-group">
+                    <label for="feature0">Feature_0</label>
+                    <input type="number" id="feature0" placeholder="e.g., 50" value="50">
+                </div>
+                <div class="form-group">
+                    <label for="feature1">Feature_1</label>
+                    <input type="number" id="feature1" placeholder="e.g., 25" value="25">
+                </div>
+                <div class="form-group">
+                    <label for="feature2">Feature_2</label>
+                    <input type="number" id="feature2" placeholder="e.g., 100" value="100">
+                </div>
+                <div class="form-group">
+                    <label for="protocol">Protocol</label>
+                    <select id="protocol" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 6px; font-size: 1em;">
+                        <option>TCP</option>
+                        <option>UDP</option>
+                        <option>ICMP</option>
+                    </select>
+                </div>
+                <button onclick="makePrediction()">🚀 Get Prediction</button>
+                <div class="loading" id="loading">Analyzing...</div>
+            </div>
+
+            <!-- Results -->
+            <div class="card">
+                <h2>✨ Results & Explanations</h2>
+                <div class="error" id="error"></div>
+                <div class="result" id="result">
+                    <div class="prediction-box">
+                        <div class="prediction-label">Prediction:</div>
+                        <div class="prediction-value" id="predictionValue"></div>
+                        <div class="prediction-label">Confidence:</div>
+                        <div class="probability-bar">
+                            <div class="probability-fill" id="probBar" style="width: 0%">0%</div>
+                        </div>
+                    </div>
+                    <div class="prediction-label">🔍 Top Contributing Features (SHAP):</div>
+                    <div id="shapFeatures"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer style="text-align: center; color: white; padding: 20px;">
+            <p>💡 Enter network flow characteristics and get instant threat detection with AI explanations</p>
+            <p style="font-size: 0.9em; opacity: 0.8; margin-top: 10px;">
+                API: <code style="background: rgba(0,0,0,0.2); padding: 4px 8px; border-radius: 4px;">POST http://127.0.0.1:8080/predict</code>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        async function makePrediction() {
+            const loading = document.getElementById('loading');
+            const result = document.getElementById('result');
+            const error = document.getElementById('error');
+            const button = event.target;
+
+            // Prepare data
+            const data = {
+                Feature_0: parseFloat(document.getElementById('feature0').value) || 0,
+                Feature_1: parseFloat(document.getElementById('feature1').value) || 0,
+                Feature_2: parseFloat(document.getElementById('feature2').value) || 0,
+                Protocol: document.getElementById('protocol').value
+            };
+
+            // Show loading
+            loading.classList.add('show');
+            button.disabled = true;
+            error.classList.remove('show');
+            result.classList.remove('show');
+
+            try {
+                // Call prediction API
+                const response = await fetch('http://127.0.0.1:8080/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data })
+                });
+
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const prediction = await response.json();
+
+                // Display prediction
+                const predictionText = prediction.prediction === 1 ? '⚠️ THREAT DETECTED' : '✅ BENIGN';
+                document.getElementById('predictionValue').textContent = predictionText;
+                document.getElementById('predictionValue').style.color = prediction.prediction === 1 ? '#dc3545' : '#28a745';
+                
+                const probability = Math.round(prediction.probability * 100);
+                document.getElementById('probBar').style.width = probability + '%';
+                document.getElementById('probBar').textContent = probability + '%';
+
+                // Display SHAP explanations
+                let shapHTML = '';
+                if (prediction.top_shap && prediction.top_shap.length > 0) {
+                    prediction.top_shap.forEach(item => {
+                        const isPositive = item.shap >= 0;
+                        const shapClass = isPositive ? 'positive' : 'negative';
+                        const shapSign = isPositive ? '+' : '';
+                        shapHTML += `
+                            <div class="shap-feature ${shapClass}">
+                                <span class="feature-name">${item.feature}</span>
+                                <span class="shap-value">${shapSign}${item.shap.toFixed(4)}</span>
+                            </div>
+                        `;
+                    });
+                } else {
+                    shapHTML = '<p style="color: #999;">No SHAP explanations available</p>';
+                }
+                document.getElementById('shapFeatures').innerHTML = shapHTML;
+
+                result.classList.add('show');
+            } catch (err) {
+                error.textContent = '❌ Error: ' + err.message;
+                error.classList.add('show');
+            } finally {
+                loading.classList.remove('show');
+                button.disabled = false;
+            }
+        }
+
+        // Make prediction on Enter key
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') makePrediction();
+        });
+    </script>
+</body>
+</html>

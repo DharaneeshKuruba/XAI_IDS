@@ -1,0 +1,9 @@
+/Users/dharaneeshkuruba/Desktop/ThreatXAI/threatxai/rust_server/target/release/deps/zstd_sys-e3d406e7d10a392c.d: /Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zstd-sys-2.0.16+zstd.1.5.7/src/lib.rs /Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zstd-sys-2.0.16+zstd.1.5.7/src/bindings_zstd.rs /Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zstd-sys-2.0.16+zstd.1.5.7/src/bindings_zdict.rs
+
+/Users/dharaneeshkuruba/Desktop/ThreatXAI/threatxai/rust_server/target/release/deps/libzstd_sys-e3d406e7d10a392c.rlib: /Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zstd-sys-2.0.16+zstd.1.5.7/src/lib.rs /Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zstd-sys-2.0.16+zstd.1.5.7/src/bindings_zstd.rs /Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zstd-sys-2.0.16+zstd.1.5.7/src/bindings_zdict.rs
+
+/Users/dharaneeshkuruba/Desktop/ThreatXAI/threatxai/rust_server/target/release/deps/libzstd_sys-e3d406e7d10a392c.rmeta: /Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zstd-sys-2.0.16+zstd.1.5.7/src/lib.rs /Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zstd-sys-2.0.16+zstd.1.5.7/src/bindings_zstd.rs /Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zstd-sys-2.0.16+zstd.1.5.7/src/bindings_zdict.rs
+
+/Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zstd-sys-2.0.16+zstd.1.5.7/src/lib.rs:
+/Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zstd-sys-2.0.16+zstd.1.5.7/src/bindings_zstd.rs:
+/Users/dharaneeshkuruba/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zstd-sys-2.0.16+zstd.1.5.7/src/bindings_zdict.rs:

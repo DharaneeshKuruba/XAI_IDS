@@ -1,0 +1,14 @@
+numpy
+pandas
+scikit-learn
+xgboost
+shap
+onnx
+onnxruntime
+skl2onnx
+imbalanced-learn
+joblib
+uvicorn
+fastapi
+pydantic
+requests
